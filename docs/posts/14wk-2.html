@@ -9,7 +9,7 @@
 <meta name="author" content="최규빈">
 <meta name="dcterms.date" content="2026-12-03">
 
-<title>14wk-2: 계리사 기출문제 풀이 (8), 기말유형안내 – AM2026</title>
+<title>14wk-2: 계리사 기출문제 풀이 (8), 기말고사안내 – AM2026</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -161,7 +161,7 @@ window.Quarto = {
   <li><a href="#기말고사-기출유형" id="toc-기말고사-기출유형" class="nav-link" data-scroll-target="#기말고사-기출유형">4. 기말고사 기출유형</a>
   <ul class="collapse">
   <li><a href="#a.-출제방향" id="toc-a.-출제방향" class="nav-link" data-scroll-target="#a.-출제방향">A. 출제방향</a></li>
-  <li><a href="#b.-기출문제-2" id="toc-b.-기출문제-2" class="nav-link" data-scroll-target="#b.-기출문제-2">B. 기출문제</a></li>
+  <li><a href="#b.-출제예시" id="toc-b.-출제예시" class="nav-link" data-scroll-target="#b.-출제예시">B. 출제예시</a></li>
   <li><a href="#c.-풀이작성요령" id="toc-c.-풀이작성요령" class="nav-link" data-scroll-target="#c.-풀이작성요령">C. 풀이작성요령</a></li>
   </ul></li>
   </ul>
@@ -172,7 +172,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><strong>14wk-2</strong>: 계리사 기출문제 풀이 (8), 기말유형안내</h1>
+<h1 class="title"><strong>14wk-2</strong>: 계리사 기출문제 풀이 (8), 기말고사안내</h1>
 </div>
 
 
@@ -562,124 +562,6 @@ window.Quarto = {
 </div>
 </div>
 <p><code>#</code></p>
-<p><code>-</code> 표현 벼락치기: 사망이 한계연령이 100인 드므와브르(De Moivre) 법칙을 따른다는 말은 생존함수 <span class="math inline">\(S_0(t)\)</span>, <span class="math inline">\(F_0(t)\)</span>, <span class="math inline">\(F_0'(t)\)</span>, 사력 <span class="math inline">\(\mu_0(t)\)</span> 가 아래와 같다는 뜻이다(즉 해마다 죽는 사람 수가 일정한 모형).</p>
-<p><span class="math display">\[S_0(t) = 1 - \frac{t}{100}, \qquad F_0(t) = \frac{t}{100}, \qquad F_0'(t) = \frac{1}{100}, \qquad \mu_0(t) = \frac{F_0'(t)}{S_0(t)} = \frac{1}{100 - t}, \qquad 0 \le t &lt; 100\]</span></p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="attachments/261203-보험하니-14wk2-드므와브르네함수.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
-</figure>
-</div>
-<p><code># 예제 3 (2024 1차 33번)</code> 사망은 한계연령이 100인 드므와브르(De Moivre)의 법칙을 따르고 이력 <span class="math inline">\(\delta = 0.05\)</span> 일 때, <span class="math inline">\(\mathrm E[v^{T_{40}}\, I(T_{40} \ge 30)]\)</span> 을 구하시오. (단, <span class="math inline">\(e^{-1.5} = 0.2231\)</span>)</p>
-<p>① 0.0532  ② 0.0549  ③ 0.0561  ④ 0.0578</p>
-<p><code>(풀이1)</code> 구하는 것은 <span class="math inline">\(\mathrm E[v^{T_{40}}\, I(T_{40} \ge 30)]\)</span> 이다.</p>
-<p><span class="math display">\[
-\log v^{T_{40}} = T_{40} \log v = -0.05\,T_{40} \quad (\because \log v = -\log(1+i) = -\delta = -0.05)
-\]</span></p>
-<p>이므로 <span class="math inline">\(v^{T_{40}} = e^{-0.05\,T_{40}}\)</span> 이고, 구하는 값은 <span class="math inline">\(\mathrm E[e^{-0.05\,T_{40}}\, I(T_{40} \ge 30)]\)</span> 이다. 한계연령이 100인 드므와브르 법칙이면 <span class="math inline">\(T_{40}\)</span> 은 <span class="math inline">\((0, 60)\)</span> 의 균등분포이고 <span class="math inline">\(F_{40}'(t) = -\frac{d}{dt}S_{40}(t) = \frac{1}{60}\)</span> (<span class="math inline">\(0 \le t \le 60\)</span>) 이다. 그러면 <span class="math inline">\(\mathrm E[e^{-0.05\,T_{40}}\, I(T_{40} \ge 30)]\)</span> 은 아래와 같다.</p>
-<p><span class="math display">\[
-\begin{aligned}
-&amp;\mathrm E[e^{-0.05\,T_{40}}\, I(T_{40} \ge 30)] = \int_{30}^{60} e^{-0.05t}\,F_{40}'(t)\,dt \quad (\because T_{40} &lt; 30 \text{ 이면 } I(T_{40} \ge 30) = 0) \\
-&amp;\quad = \int_{30}^{60} e^{-0.05t} \times \frac{1}{60}\,dt \quad (\because F_{40}'(t) = \frac{1}{60}) \\
-&amp;\quad = \frac{1}{60}\left[-\frac{e^{-0.05t}}{0.05}\right]_{30}^{60} \\
-&amp;\quad = \frac{1}{3}\left(e^{-1.5} - e^{-3}\right) \\
-&amp;\quad = \frac{0.2231 - 0.2231^2}{3} \quad (\because e^{-3} = (e^{-1.5})^2) \\
-&amp;\quad = \frac{0.2231 - 0.049774}{3} = 0.05778
-\end{aligned}
-\]</span></p>
-<p>따라서 구하는 값은 <span class="math inline">\(0.05778 \approx 0.0578\)</span> 이다.</p>
-<p><code>(풀이2)</code> 거치는 생존과 종신의 곱이므로</p>
-<blockquote class="blockquote">
-<p>[40세-30년-거치] = [40세-30년-생존] <span class="math inline">\(\times\)</span> [70세-종신]</p>
-</blockquote>
-<p>이다. 따라서 [40세-30년-생존]과 [70세-종신]을 구하면 답이다.</p>
-<p><strong>Step1:</strong> [40세-30년-생존]</p>
-<p>[40세-30년-생존] <span class="math inline">\(= \mathrm E[v^{30}\, I(T_{40} \ge 30)] = v^{30}S_{40}(30)\)</span> 이다.</p>
-<ul>
-<li><span class="math inline">\(v^{30} = e^{-0.05 \times 30} = e^{-1.5} = 0.2231\)</span> 이다.</li>
-<li><span class="math inline">\(S_{40}(30) = \frac{1}{2}\)</span> 이다. 왜냐하면 40세는 앞으로 60년 동안 고르게 죽으니까 30년 넘게 살 확률이 절반이기 때문이다.</li>
-</ul>
-<p>따라서 [40세-30년-생존] <span class="math inline">\(= 0.2231 \times \frac{1}{2} = 0.11155\)</span> 이다.</p>
-<p><strong>Step2:</strong> [70세-종신]</p>
-<p>[70세-종신] <span class="math inline">\(= \mathrm E[v^{T_{70}}]\)</span> 을 구해보자. 편의상 70세가 30명 있다고 하자. 한계연령이 100이면 이 30명은 해마다 1명씩 고르게 죽고 죽는 순간 1원씩 받을 것이다. 첫해에 죽는 사람을 고려하자.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="attachments/261203-보험유진-14wk2-첫해vt넓이.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></p>
-</figure>
-</div>
-<p>첫해에 죽는 1명은 0~1년 사이에 아무 때나 고르게 죽고, 죽는 즉시 1원을 받는다. 만약에 지금 당장 죽으면 1원이고 <span class="math inline">\(t\)</span>시점에 죽으면 <span class="math inline">\(1 \times v^t\)</span>원이므로 이를 평균내면 <span class="math inline">\(\frac{1 - v}{\delta}\)</span>와 같다(밑넓이 <span class="math inline">\(\int_0^1 v^t\,dt = \int_0^1 e^{-\delta t}\,dt = \frac{1 - v}{\delta}\)</span>).</p>
-<p>보험회사 쪽에서 이러한 지급액들의 현재가치를 계산하면</p>
-<ul>
-<li>1년: <span class="math inline">\(\frac{1 - v}{\delta}\)</span> (0 ~ 1년 사이에 고르게 죽는 1명에게 주는 1원이라, 1년 동안 끊김 없이 1원이 나가는 것과 같다)</li>
-<li>2년: <span class="math inline">\(v\,\frac{1 - v}{\delta}\)</span> (같은 일이 1년 늦게 일어나므로 1년째의 <span class="math inline">\(v\)</span> 배)</li>
-<li>…</li>
-<li>30년: <span class="math inline">\(v^{29}\,\frac{1 - v}{\delta}\)</span></li>
-</ul>
-<p>따라서 평균을 내면</p>
-<ul>
-<li>합: <span class="math inline">\(\frac{1 - v}{\delta}\,(1 + v + \cdots + v^{29}) = \frac{1 - v}{\delta} \times \frac{1 - v^{30}}{1 - v} = \frac{1 - v^{30}}{\delta} = \frac{1 - 0.2231}{0.05} = 15.538\)</span></li>
-<li>평균: <span class="math inline">\(\frac{15.538}{30} = 0.51793\)</span></li>
-</ul>
-<p>이다.</p>
-<p>따라서 Step1,2를 종합하면 [40세-30년-거치] <span class="math inline">\(= 0.11155 \times 0.51793 = 0.05778\)</span> 이다.</p>
-<p><code>(풀이3)</code> 40세가 60명 있다고 하자. 한계연령이 100이면 이 60명은 앞으로 60년 동안 해마다 1명씩 고르게 죽고, 30년 거치이므로 31년째부터 60년째까지 죽는 30명만 1원씩 받는다. 계산을 쉽게 하려고 모두 사망한 해의 말에 받는다고 치면(연말거치) 현재가치의 합은</p>
-<p><span class="math display">\[
-v^{31} + v^{32} + \cdots + v^{60} = v^{30}\,(v + v^2 + \cdots + v^{30}) = v^{30} \times \frac{1 - v^{30}}{i} \quad \left(\because \frac{v}{1 - v} = \frac{1}{i}\right)
-\]</span></p>
-<p>이고, 60명 몫이므로 한 사람당 [40세-30년-연말거치] <span class="math inline">\(= \frac{v^{30}(1 - v^{30})}{60\,i}\)</span> 이다. 실제로는 죽는 순간 받으므로 끝에 한 번 보정한다. 드므와브르면 해마다 고르게 죽으므로 UDD 가 성립하고, UDD 하에서 <span class="math inline">\(\mathrm E[Z_{\text{거치}}] = \frac{i}{\log(1+i)}\,\mathrm E[Z_{\text{연말거치}}]\)</span> 이다.</p>
-<p><span class="math display">\[
-\begin{aligned}
-&amp;\text{[40세-30년-거치]} = \frac{i}{\log(1+i)} \times \frac{v^{30}(1 - v^{30})}{60\,i} \\
-&amp;\quad = \frac{v^{30}(1 - v^{30})}{60 \times 0.05} \quad (\because \log(1+i) = \delta = 0.05) \\
-&amp;\quad = \frac{0.2231 \times (1 - 0.2231)}{3} = 0.05778
-\end{aligned}
-\]</span></p>
-<p>이다.</p>
-<p>답: ④ (0.0578)</p>
-<div class="callout callout-style-default callout-note callout-titled" title="실제 기출은 이러하다">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>실제 기출은 이러하다
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>사망은 한계연령이 100인 드므와브르(De Moivre)의 법칙을 따르고 이력 <span class="math inline">\(\delta = 0.05\)</span>일 때, <span class="math inline">\({}_{30\vert}\bar A_{40}\)</span>을 구하시오. (단, <span class="math inline">\(e^{-1.5} = 0.2231\)</span>)</p>
-<p>① 0.0532  ② 0.0549  ③ 0.0561  ④ 0.0578</p>
-<p><strong>시험지의 기호</strong></p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 18%">
-<col style="width: 45%">
-<col style="width: 36%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>시험지</th>
-<th>뜻</th>
-<th>우리 기호</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><span class="math inline">\(\delta\)</span></td>
-<td>이력(force of interest). <span class="math inline">\(v^t = e^{-\delta t}\)</span></td>
-<td><span class="math inline">\(\delta = \log(1+i)\)</span></td>
-</tr>
-<tr class="even">
-<td><span class="math inline">\({}_{u\vert}\bar A_x\)</span></td>
-<td><span class="math inline">\(u\)</span> 년 거치 종신보험의 EPV. 죽는 순간 준다</td>
-<td><span class="math inline">\(\mathrm E[Z_{\text{거치}}]\)</span></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
-<p><code>#</code></p>
 </section>
 </section>
 <section id="기말고사-기출유형" class="level1">
@@ -692,13 +574,13 @@ v^{31} + v^{32} + \cdots + v^{60} = v^{30}\,(v + v^2 + \cdots + v^{30}) = v^{30}
 <li>같은 조건으로 다른 것을 물을 수 있으면 그것도 묻는다.</li>
 <li>그 기출과 관련된 개념이 아니어도 물을 수 있다. 예를 들면 그 기출에는 없는 UDD 를 이용해 바로 푸는 물음이다.</li>
 </ol>
-<p><code>-</code> 대부분은 1번의 유형이고 2-3 유형의문제는 30%를 넘지 않는다.</p>
+<p><code>-</code> 대부분은 1번의 유형이고 2-3 유형의문제는 30%를 넘지 않음.</p>
 <p><code>-</code> 변형의 원형이 되는 문항은 사전공개할 예정.</p>
 </section>
-<section id="b.-기출문제-2" class="level2">
-<h2 class="anchored" data-anchor-id="b.-기출문제-2">B. 기출문제</h2>
-<p><code>-</code> 아래는 2025 1차 33번을 이렇게 바꾼 예시이다. 원래 문항과 비교하면 조건의 숫자가 바뀌었고 <span class="math inline">\(i\)</span> 가 더해졌다. (1) ~ (3) 은 원래 문항의 풀이 단계를 쪼갠 물음, (4) 는 같은 조건으로 다른 것을 묻는 물음, (5) 는 UDD 를 이용하는 물음이다.</p>
-<p><code># 예제 4 (2025 1차 33번 변형)</code></p>
+<section id="b.-출제예시" class="level2">
+<h2 class="anchored" data-anchor-id="b.-출제예시">B. 출제예시</h2>
+<p><code>-</code> 아래는 2025 1차 33번을 이렇게 바꾼 예시이다. 원래 문항과 비교하면 조건의 숫자가 바뀌었고 <span class="math inline">\(i\)</span> 가 더해졌다. <code>(1)</code> ~ <code>(3)</code> 은 원래 문항의 풀이 단계를 쪼갠 물음, <code>(4)</code> 는 같은 조건으로 다른 것을 묻는 물음, <code>(5)</code> 는 UDD 를 이용하는 물음이다.</p>
+<p><code># 예제 3 (2025 1차 33번 변형)</code></p>
 <p><strong>원래 문항</strong></p>
 <p>아래의 조건을 이용하여 <span class="math inline">\(\mathrm E[v^{\lfloor T_{50} \rfloor + 1}]\)</span> 을 구하시오.</p>
 <div style="border: 1px solid #c8c8c8; padding: 10px 14px; margin: 0.6em 0;">
@@ -715,51 +597,47 @@ v^{31} + v^{32} + \cdots + v^{60} = v^{30}\,(v + v^2 + \cdots + v^{30}) = v^{30}
 (다) <span class="math inline">\(\mathrm E[v^{\lfloor T_{35} \rfloor + 1}] = 0.14\)</span><br>
 (라) <span class="math inline">\(i = 0.05\)</span></p>
 </div>
-<ol type="1">
-<li><p><span class="math inline">\(\mathrm E[v^{\lfloor T_{35} \rfloor + 1}\, I(T_{35} \ge 15)]\)</span> 을 구하시오.</p></li>
-<li><p><span class="math inline">\(v^{15} S_{35}(15)\)</span> 을 구하시오.</p></li>
-<li><p><span class="math inline">\(\mathrm E[v^{\lfloor T_{50} \rfloor + 1}]\)</span> 을 구하시오.</p></li>
-<li><p>35세 · 15년으로 센 <span class="math inline">\(\mathrm E[Z_{\text{기시유기연금}}] = \sum_{k=0}^{14} v^k S_{35}(k)\)</span> 을 구하시오.</p></li>
-<li><p>UDD(<span class="math inline">\(F_x(t) = t\,F_x(1)\)</span>, <span class="math inline">\(x\)</span> 는 정수, <span class="math inline">\(0 \le t \le 1\)</span>)를 가정할 때 <span class="math inline">\(\mathrm E[v^{T_{50}}]\)</span> 을 구하시오. (단, <span class="math inline">\(\frac{i}{\log(1+i)} = 1.025\)</span> 로 계산한다.)</p></li>
-</ol>
+<p><code>(1)</code> <span class="math inline">\(\mathrm E[v^{\lfloor T_{35} \rfloor + 1}\, I(T_{35} \ge 15)]\)</span> 을 구하시오.</p>
+<p><code>(2)</code> <span class="math inline">\(v^{15} S_{35}(15)\)</span> 을 구하시오.</p>
+<p><code>(3)</code> <span class="math inline">\(\mathrm E[v^{\lfloor T_{50} \rfloor + 1}]\)</span> 을 구하시오.</p>
+<p><code>(4)</code> 35세 · 15년으로 센 <span class="math inline">\(\mathrm E[Z_{\text{기시유기연금}}] = \sum_{k=0}^{14} v^k S_{35}(k)\)</span> 을 구하시오.</p>
+<p><code>(5)</code> UDD(<span class="math inline">\(F_x(t) = t\,F_x(1)\)</span>, <span class="math inline">\(x\)</span> 는 정수, <span class="math inline">\(0 \le t \le 1\)</span>)를 가정할 때 <span class="math inline">\(\mathrm E[v^{T_{50}}]\)</span> 을 구하시오. (단, <span class="math inline">\(\frac{i}{\log(1+i)} = 1.025\)</span> 로 계산한다.)</p>
 <p><code>(풀이)</code></p>
-<ol type="1">
-<li>종신 = 정기 + 거치 이므로</li>
-</ol>
+<p><code>(1)</code> 종신 = 정기 + 거치 이므로</p>
 <blockquote class="blockquote">
 <p>[35세-연말종신] = [35세-15년-연말정기] + [35세-15년-연말거치]</p>
 </blockquote>
 <p>이다. 따라서 [35세-15년-연말거치] <span class="math inline">\(= 0.14 - 0.05\)</span> 이다.</p>
 <p>답: <span class="math inline">\(A = 0.14 - 0.05\)</span></p>
-<ol start="2" type="1">
-<li>양로 = 정기 + 생존 이므로</li>
-</ol>
+<p><code>(2)</code> 양로 = 정기 + 생존 이므로</p>
 <blockquote class="blockquote">
 <p>[35세-15년-연말양로] = [35세-15년-연말정기] + [35세-15년-생존]</p>
 </blockquote>
 <p>이다. 따라서 [35세-15년-생존] <span class="math inline">\(= v^{15}S_{35}(15) = 0.50 - 0.05\)</span> 이다.</p>
 <p>답: <span class="math inline">\(B = 0.50 - 0.05\)</span></p>
-<ol start="3" type="1">
-<li>거치는 생존과 종신의 곱이므로</li>
-</ol>
+<p><code>(3)</code> 거치는 생존과 종신의 곱이므로</p>
 <blockquote class="blockquote">
 <p>[35세-15년-연말거치] = [35세-15년-생존] <span class="math inline">\(\times\)</span> [50세-연말종신]</p>
 </blockquote>
-<p>이다. 따라서 [50세-연말종신] = (1) 의 답 <span class="math inline">\(\div\)</span> (2) 의 답 이다.</p>
+<p>이다. 따라서 [50세-연말종신] = <code>(1)</code> 의 답 <span class="math inline">\(\div\)</span> <code>(2)</code> 의 답 이다.</p>
 <p>답: <span class="math inline">\(\frac{A}{B}\)</span></p>
-<ol start="4" type="1">
-<li><span class="math inline">\(Z_{\text{기시유기연금}} = \frac{1 - Z_{\text{연말양로}}}{1 - v}\)</span> 이므로 평균을 취하면 <span class="math inline">\(\mathrm E[Z_{\text{기시유기연금}}] = \frac{1 - \mathrm E[Z_{\text{연말양로}}]}{1 - v}\)</span> 이다. (가) 에서 <span class="math inline">\(\mathrm E[Z_{\text{연말양로}}] = 0.50\)</span> 이고, <span class="math inline">\(v = \frac{1}{1.05}\)</span> 이다.</li>
-</ol>
+<p><code>(4)</code> <span class="math inline">\(Z_{\text{기시유기연금}} = \frac{1 - Z_{\text{연말양로}}}{1 - v}\)</span> 이므로 평균을 취하면 <span class="math inline">\(\mathrm E[Z_{\text{기시유기연금}}] = \frac{1 - \mathrm E[Z_{\text{연말양로}}]}{1 - v}\)</span> 이다. (가) 에서 <span class="math inline">\(\mathrm E[Z_{\text{연말양로}}] = 0.50\)</span> 이고, <span class="math inline">\(v = \frac{1}{1.05}\)</span> 이다.</p>
 <p>답: <span class="math inline">\(\frac{1 - 0.50}{1 - \frac{1}{1.05}}\)</span></p>
-<ol start="5" type="1">
-<li>UDD 하에서 <span class="math inline">\(\mathrm E[v^{T_{50}}] = \frac{i}{\log(1+i)}\,\mathrm E[v^{\lfloor T_{50} \rfloor + 1}]\)</span> 이고, <span class="math inline">\(\mathrm E[v^{\lfloor T_{50} \rfloor + 1}]\)</span> 은 (3) 에서 구한 값이다.</li>
-</ol>
-<p>답: <span class="math inline">\(1.025 \times C\)</span> (<span class="math inline">\(C\)</span> = (3) 에서 구한 <span class="math inline">\(\mathrm E[v^{\lfloor T_{50} \rfloor + 1}]\)</span> 값)</p>
+<p><code>(5)</code> UDD 하에서 <span class="math inline">\(\mathrm E[v^{T_{50}}] = \frac{i}{\log(1+i)}\,\mathrm E[v^{\lfloor T_{50} \rfloor + 1}]\)</span> 이고, <span class="math inline">\(\mathrm E[v^{\lfloor T_{50} \rfloor + 1}]\)</span> 은 <code>(3)</code> 에서 구한 값이다.</p>
+<p>답: <span class="math inline">\(1.025 \times C\)</span> (<span class="math inline">\(C\)</span> = <code>(3)</code> 에서 구한 <span class="math inline">\(\mathrm E[v^{\lfloor T_{50} \rfloor + 1}]\)</span> 값)</p>
 <p><code>#</code></p>
 </section>
 <section id="c.-풀이작성요령" class="level2">
 <h2 class="anchored" data-anchor-id="c.-풀이작성요령">C. 풀이작성요령</h2>
-<p><code>-</code> 풀이는 끝까지 계산하지 않고 치환한 꼴로 정리해도 된다. 사칙연산만으로 계산할 수 있는 값은 <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, <span class="math inline">\(C\)</span> 처럼 두고 써도 되며, 답은 사칙연산과 로그만 되는 계산기로 계산할 수 있는 꼴이면 된다. 예를 들어 아래처럼 써도 된다.</p>
+<p><code>-</code> 기말고사에서는 아래 기능만 있는 가상의 계산기를 쓴다고 본다. <span class="math inline">\(\qquad \cdots (*)\)</span></p>
+<ul>
+<li>사칙연산: <span class="math inline">\(+\)</span>, <span class="math inline">\(-\)</span>, <span class="math inline">\(\times\)</span>, <span class="math inline">\(\div\)</span> (괄호도 쓸 수 있다)</li>
+<li>거듭제곱: <span class="math inline">\(x^y\)</span></li>
+<li>거듭제곱근: <span class="math inline">\(\sqrt{x}\)</span>, <span class="math inline">\(\sqrt[y]{x}\)</span></li>
+<li>지수: <span class="math inline">\(\exp(x) = e^x\)</span></li>
+<li>로그: <span class="math inline">\(\log x\)</span> (자연로그), <span class="math inline">\(\log_y x\)</span></li>
+</ul>
+<p><code>-</code> 풀이는 끝까지 계산하지 않고 치환한 꼴로 정리해도 된다. <span class="math inline">\((*)\)</span> 의 계산기로 계산할 수 있는 값은 <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, <span class="math inline">\(C\)</span> 처럼 두고 써도 된다.</p>
 <blockquote class="blockquote">
 <p><span class="math inline">\(A = 0.14 - 0.05\)</span>, 답: <span class="math inline">\(\frac{\log(A+1)}{2}\)</span></p>
 </blockquote>
@@ -806,7 +684,7 @@ v^{31} + v^{32} + \cdots + v^{60} = v^{30}\,(v + v^2 + \cdots + v^{30}) = v^{30}
 </tr>
 </tbody>
 </table>
-<p><code>-</code> 계리사시험에서 인정하는 계산기로 계산할 수 있는 꼴이 아니면 답으로 인정되지 않는다. 예를 들어 <span class="math inline">\(\mathrm E[v^{\lfloor T_{50} \rfloor + 1}] = C\)</span> 라고만 쓰면 답으로 인정되지 않는다.</p>
+<p><code>-</code> <span class="math inline">\((*)\)</span> 의 계산기로 계산할 수 있는 꼴이 아니면 답으로 인정되지 않는다. 예를 들어 <span class="math inline">\(\mathrm E[v^{\lfloor T_{50} \rfloor + 1}] = C\)</span> 라고만 쓰면 답으로 인정되지 않는다.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -865,29 +743,29 @@ v^{31} + v^{32} + \cdots + v^{60} = v^{30}\,(v + v^2 + \cdots + v^{30}) = v^{30}
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">(1) <span class="math inline">\(\mathrm E[v^{\lfloor T_{35} \rfloor + 1}\, I(T_{35} \ge 15)]\)</span> · (2) <span class="math inline">\(v^{15}S_{35}(15)\)</span></td>
-<td style="text-align: left;">(3) <span class="math inline">\(\mathrm E[v^{\lfloor T_{50} \rfloor + 1}]\)</span></td>
-<td style="text-align: left;">(1) 의 답 <span class="math inline">\(\div\)</span> (2) 의 답</td>
+<td style="text-align: left;"><code>(1)</code> <span class="math inline">\(\mathrm E[v^{\lfloor T_{35} \rfloor + 1}\, I(T_{35} \ge 15)]\)</span> · <code>(2)</code> <span class="math inline">\(v^{15}S_{35}(15)\)</span></td>
+<td style="text-align: left;"><code>(3)</code> <span class="math inline">\(\mathrm E[v^{\lfloor T_{50} \rfloor + 1}]\)</span></td>
+<td style="text-align: left;"><code>(1)</code> 의 답 <span class="math inline">\(\div\)</span> <code>(2)</code> 의 답</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">(3) <span class="math inline">\(\mathrm E[v^{\lfloor T_{50} \rfloor + 1}]\)</span></td>
-<td style="text-align: left;">(5) UDD 에서 <span class="math inline">\(\mathrm E[v^{T_{50}}]\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(1.025 \times\)</span> ((3) 의 답)</td>
+<td style="text-align: left;"><code>(3)</code> <span class="math inline">\(\mathrm E[v^{\lfloor T_{50} \rfloor + 1}]\)</span></td>
+<td style="text-align: left;"><code>(5)</code> UDD 에서 <span class="math inline">\(\mathrm E[v^{T_{50}}]\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.025 \times\)</span> (<code>(3)</code> 의 답)</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">(3) <span class="math inline">\(\mathrm E[v^{\lfloor T_{50} \rfloor + 1}]\)</span></td>
-<td style="text-align: left;">(5) UDD 에서 <span class="math inline">\(\mathrm E[v^{T_{50}}]\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(C\)</span> = (3) 에서 구한 <span class="math inline">\(\mathrm E[v^{\lfloor T_{50} \rfloor + 1}]\)</span> 값, 답: <span class="math inline">\(1.025 \times C\)</span></td>
+<td style="text-align: left;"><code>(3)</code> <span class="math inline">\(\mathrm E[v^{\lfloor T_{50} \rfloor + 1}]\)</span></td>
+<td style="text-align: left;"><code>(5)</code> UDD 에서 <span class="math inline">\(\mathrm E[v^{T_{50}}]\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(C\)</span> = <code>(3)</code> 에서 구한 <span class="math inline">\(\mathrm E[v^{\lfloor T_{50} \rfloor + 1}]\)</span> 값, 답: <span class="math inline">\(1.025 \times C\)</span></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">(2) [35세-15년-연말정기] · (3) [35세-연말종신]</td>
-<td style="text-align: left;">(4) [35세-15년-연말거치]</td>
-<td style="text-align: left;">(3) 의 답 <span class="math inline">\(-\)</span> (2) 의 답</td>
+<td style="text-align: left;"><code>(2)</code> [35세-15년-연말정기] · <code>(3)</code> [35세-연말종신]</td>
+<td style="text-align: left;"><code>(4)</code> [35세-15년-연말거치]</td>
+<td style="text-align: left;"><code>(3)</code> 의 답 <span class="math inline">\(-\)</span> <code>(2)</code> 의 답</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">(1) <span class="math inline">\(v^{15}S_{35}(15)\)</span> (<span class="math inline">\(i = 0.05\)</span>)</td>
-<td style="text-align: left;">(2) <span class="math inline">\(F_{35}(15)\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(1 -\)</span> (1) 의 답 <span class="math inline">\(\times\, 1.05^{15}\)</span></td>
+<td style="text-align: left;"><code>(1)</code> <span class="math inline">\(v^{15}S_{35}(15)\)</span> (<span class="math inline">\(i = 0.05\)</span>)</td>
+<td style="text-align: left;"><code>(2)</code> <span class="math inline">\(F_{35}(15)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1 -\)</span> <code>(1)</code> 의 답 <span class="math inline">\(\times\, 1.05^{15}\)</span></td>
 </tr>
 </tbody>
 </table>
