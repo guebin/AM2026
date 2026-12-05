@@ -29,7 +29,7 @@ draft: true
 - (가) 좌변은 $n = 1$ 인 $\mathrm E[Z_{\text{연말정기}}]$ 이다. 첫해에 죽어야 그해 말에 1 을 주므로 $\mathrm E[Z_{\text{연말정기}}] = v\,F_x(1)$ 이고, 이것이 우변이므로 옳다.
 - (나) 좌변은 $\mathrm E[Z_{\text{연말종신}}]$ 이다. 첫해에 죽으면 $v$, 살면 $v \times$ ($x+1$ 세로 센 $Z_{\text{연말종신}}$) 이므로 $\mathrm E[Z_{\text{연말종신}}] = v\,F_x(1) + v\,S_x(1) \times$ ($x+1$ 세로 센 $\mathrm E[Z_{\text{연말종신}}]$) 이고, 이것이 우변이므로 옳다.
 - (다) 좌변은 $n$ 년으로 센 $\mathrm E[Z_{\text{연말정기}}]$ 이다. $\lfloor T_x \rfloor = k$ ($k = 0, 1, \ldots, n-1$) 이면 $Z_{\text{연말정기}} = v^{k+1}$ 이고 그 확률이 $S_x(k) - S_x(k+1)$ 이므로 $\mathrm E[Z_{\text{연말정기}}] = \sum_{k=0}^{n-1} v^{k+1}\{S_x(k) - S_x(k+1)\}$ 이다. 우변은 이 합과 항마다 같으므로 옳다.
-- (라) 좌변은 $m$ 년 거치 $n$ 년 양로다. $m$ 년을 살아야 시작하므로 $v^mS_x(m) \times$ ($x+m$ 세 · $n$ 년으로 센 $\mathrm E[Z_{\text{연말양로}}]$) 이고, 이것이 우변이므로 옳다.
+- (라) 좌변은 $m$ 년 거치 $n$ 년 생사혼합보험이다. $m$ 년을 살아야 시작하므로 $v^mS_x(m) \times$ ($x+m$ 세 · $n$ 년으로 센 $\mathrm E[Z_{\text{연말양로}}]$) 이고, 이것이 우변이므로 옳다.
 
 따라서 (가), (나), (다), (라) 넷 다 옳다.
 
@@ -46,9 +46,9 @@ draft: true
 | ${}_{u\vert t}q_x$ | $x$ 세인 사람이 $u$ 년은 살고 그다음 $t$ 년 안에 죽을 확률. $t = 1$ 이면 ${}_{u\vert}q_x$ 이다 | $S_x(u) - S_x(u+t) = \Pr(u < T_x \le u+t)$ |
 | $A_x$ | 사망한 해의 말에 1 을 주는 종신보험의 EPV | $\mathrm E[Z_{\text{연말종신}}]$, $Z_{\text{연말종신}} = v^{\lfloor T_x \rfloor + 1}$ |
 | $A^{\,1}_{x:\overline{n}\vert}$ | 사망한 해의 말에 1 을 주는 $n$ 년 정기보험의 EPV. $x$ 위의 1 은 사망이 만기보다 먼저라야 준다는 뜻이다 | $\mathrm E[Z_{\text{연말정기}}]$ |
-| $A_{x:\overline{n}\vert}$ | 사망한 해의 말 또는 만기 $n$ 에 1 을 주는 양로보험의 EPV | $\mathrm E[Z_{\text{연말양로}}]$ |
+| $A_{x:\overline{n}\vert}$ | 사망한 해의 말 또는 만기 $n$ 에 1 을 주는 생사혼합보험의 EPV | $\mathrm E[Z_{\text{연말양로}}]$ |
 | ${}_nE_x$ · $A_{x:\overline{n}\vert}^{\ \ \,1}$ | $n$ 년 뒤 살아 있으면 1 을 주는 생존보험의 EPV. 위의 1 이 $\overline{n}\vert$ 쪽에 있으면 만기가 먼저라야 준다는 뜻이다 | $\mathrm E[Z_{\text{생존}}] = v^n S_x(n)$ |
-| ${}_{m\vert}A_{x:\overline{n}\vert}$ | $m$ 년 거치 $n$ 년 양로보험의 EPV | $\sum_{k=m}^{m+n-1} v^{k+1}(S_x(k) - S_x(k+1)) + v^{m+n}S_x(m+n)$ |
+| ${}_{m\vert}A_{x:\overline{n}\vert}$ | $m$ 년 거치 $n$ 년 생사혼합보험의 EPV | $\sum_{k=m}^{m+n-1} v^{k+1}(S_x(k) - S_x(k+1)) + v^{m+n}S_x(m+n)$ |
 :::
 
 `#`
@@ -339,27 +339,27 @@ $q_x = q_{x+1} = \cdots = 0.03$이고, $v = 0.95$일 때, $(IA)^{\,1}_{x:\overli
 `-` 수지상등: 급부의 EPV = 보험료의 EPV.
 
 - 일시납: $P = S\,\mathrm E[Z]$
-- 매년 초에 평생 내는 연납: $P = \frac{S\,\mathrm E[Z_{\text{연말종신}}]}{\mathrm E[Z_{\text{기시연금}}]}$ (시험지 $P_x$)
-- $n$ 년만 내면 나누는 것이 $\mathrm E[Z_{\text{기시유기연금}}]$ (시험지 ${}_nP_x$)
-- 끊김 없이 내면: $P = \frac{S\,\mathrm E[Z_{\text{종신}}]}{\mathrm E[Z_{\text{연금}}]}$
+- 매년 초에 평생 내는 연납: $P = \frac{S\,\mathrm E[Z_{\text{연말종신}}]}{\mathrm E[\ddot Y_x]}$ (시험지 $P_x$)
+- $n$ 년만 내면 나누는 것이 $\mathrm E[\ddot Y_{x:\overline{n}\vert}]$ (시험지 ${}_nP_x$)
+- 끊김 없이 내면: $P = \frac{S\,\mathrm E[Z_{\text{종신}}]}{\mathrm E[\bar Y_x]}$
 
 `-` ★ 사망률이 일정할 때($F_x(1) = F_{x+1}(1) = \cdots = q$, $p = 1 - q$), 사망한 해의 말에 1 을 주는 종신보험의 매년 초 평생납 순보험료는 $vq$ 다.
 
 $$
 \begin{aligned}
-&\frac{\mathrm E[Z_{\text{연말종신}}]}{\mathrm E[Z_{\text{기시연금}}]} = \frac{q/(q+i)}{(1+i)/(q+i)} \quad \left(\because \mathrm E[Z_{\text{연말종신}}] = \sum_{k \ge 0} v^{k+1} p^k q = \frac{q}{q+i},\ \mathrm E[Z_{\text{기시연금}}] = \sum_{k \ge 0} (vp)^k = \frac{1+i}{q+i}\right) \\
+&\frac{\mathrm E[Z_{\text{연말종신}}]}{\mathrm E[\ddot Y_x]} = \frac{q/(q+i)}{(1+i)/(q+i)} \quad \left(\because \mathrm E[Z_{\text{연말종신}}] = \sum_{k \ge 0} v^{k+1} p^k q = \frac{q}{q+i},\ \mathrm E[\ddot Y_x] = \sum_{k \ge 0} (vp)^k = \frac{1+i}{q+i}\right) \\
 &\quad = \frac{q}{1+i} = vq
 \end{aligned}
 $$
 
 - 해마다 위험이 같으므로 해마다 1년 정기보험의 EPV $vq$ 를 내는 것과 같다.
-- $n$ 년 정기보험을 $n$ 년 동안 내도 $vq$ 다. $\mathrm E[Z_{\text{연말정기}}] = \frac{q}{q+i}\{1 - (vp)^n\}$ 와 $\mathrm E[Z_{\text{기시유기연금}}] = \frac{1+i}{q+i}\{1 - (vp)^n\}$ 에서 $1 - (vp)^n$ 이 약분되기 때문이다.
+- $n$ 년 정기보험을 $n$ 년 동안 내도 $vq$ 다. $\mathrm E[Z_{\text{연말정기}}] = \frac{q}{q+i}\{1 - (vp)^n\}$ 와 $\mathrm E[\ddot Y_{x:\overline{n}\vert}] = \frac{1+i}{q+i}\{1 - (vp)^n\}$ 에서 $1 - (vp)^n$ 이 약분되기 때문이다.
 
 `-` ★ 사력이 일정할 때($\mu_x(t) = \mu$, 이력 $\delta = \log(1+i)$, $v^t = e^{-\delta t}$), 죽는 순간 1 을 주는 종신보험의 끊김 없이 내는 순보험료는 $\mu$ 다.
 
 $$
 \begin{aligned}
-&\frac{\mathrm E[Z_{\text{종신}}]}{\mathrm E[Z_{\text{연금}}]} = \frac{\mu/(\mu+\delta)}{1/(\mu+\delta)} \quad \left(\because \mathrm E[Z_{\text{종신}}] = \int_0^\infty e^{-\delta t}\,\mu e^{-\mu t}\,dt = \frac{\mu}{\mu+\delta},\ \mathrm E[Z_{\text{연금}}] = \int_0^\infty e^{-(\mu+\delta)t}\,dt = \frac{1}{\mu+\delta}\right) \\
+&\frac{\mathrm E[Z_{\text{종신}}]}{\mathrm E[\bar Y_x]} = \frac{\mu/(\mu+\delta)}{1/(\mu+\delta)} \quad \left(\because \mathrm E[Z_{\text{종신}}] = \int_0^\infty e^{-\delta t}\,\mu e^{-\mu t}\,dt = \frac{\mu}{\mu+\delta},\ \mathrm E[\bar Y_x] = \int_0^\infty e^{-(\mu+\delta)t}\,dt = \frac{1}{\mu+\delta}\right) \\
 &\quad = \mu
 \end{aligned}
 $$
@@ -368,22 +368,22 @@ $$
 
 | | 사망률이 일정 (사망한 해의 말 · 매년 초) | 사력이 일정 (죽는 순간 · 끊김 없이) |
 |---|---|---|
-| 종신 | $\frac{q}{q+i}$ | $\frac{\mu}{\mu+\delta}$ |
-| 생존 ($n$ 년) | $(vp)^n$ | $e^{-(\mu+\delta)n}$ |
-| 정기 ($n$ 년) | $\frac{q}{q+i}\{1 - (vp)^n\}$ | $\frac{\mu}{\mu+\delta}\{1 - e^{-(\mu+\delta)n}\}$ |
-| 양로 ($n$ 년) | $\frac{q}{q+i} + \frac{i}{q+i}(vp)^n$ | $\frac{\mu}{\mu+\delta} + \frac{\delta}{\mu+\delta}e^{-(\mu+\delta)n}$ |
-| 종신연금 | $\frac{1+i}{q+i}$ | $\frac{1}{\mu+\delta}$ |
-| 유기연금 ($n$ 년) | $\frac{1+i}{q+i}\{1 - (vp)^n\}$ | $\frac{1}{\mu+\delta}\{1 - e^{-(\mu+\delta)n}\}$ |
+| 종신보험 | $\frac{q}{q+i}$ | $\frac{\mu}{\mu+\delta}$ |
+| 생존보험 ($n$ 년) | $(vp)^n$ | $e^{-(\mu+\delta)n}$ |
+| 정기보험 ($n$ 년) | $\frac{q}{q+i}\{1 - (vp)^n\}$ | $\frac{\mu}{\mu+\delta}\{1 - e^{-(\mu+\delta)n}\}$ |
+| 생사혼합보험 ($n$ 년) | $\frac{q}{q+i} + \frac{i}{q+i}(vp)^n$ | $\frac{\mu}{\mu+\delta} + \frac{\delta}{\mu+\delta}e^{-(\mu+\delta)n}$ |
+| 종신생명연금 | $\frac{1+i}{q+i}$ | $\frac{1}{\mu+\delta}$ |
+| 유기생명연금 ($n$ 년) | $\frac{1+i}{q+i}\{1 - (vp)^n\}$ | $\frac{1}{\mu+\delta}\{1 - e^{-(\mu+\delta)n}\}$ |
 | 평생납 순보험료 | $vq$ | $\mu$ |
 | 보험의 2차 적률 | $i$ 자리에 $(1+i)^2 - 1$, $v$ 자리에 $v^2$ | $\delta$ 자리에 $2\delta$ |
 
 ## B. 기출문제
 
-`# 예제 6 (2024 1차 38번)` $S_x(k) - S_x(k+1) = c\,(0.95)^k$, $k = 0, 1, \ldots$ 이고 $i = 0.03$ 일 때, $1000\,\frac{\mathrm E[Z_{\text{연말종신}}]}{\mathrm E[Z_{\text{기시연금}}]}$ 을 구하시오. (단, $c$ 는 상수)
+`# 예제 6 (2024 1차 38번)` $S_x(k) - S_x(k+1) = c\,(0.95)^k$, $k = 0, 1, \ldots$ 이고 $i = 0.03$ 일 때, $1000\,\frac{\mathrm E[Z_{\text{연말종신}}]}{\mathrm E[\ddot Y_x]}$ 을 구하시오. (단, $c$ 는 상수)
 
 ① 45.1  ② 46.7  ③ 48.5  ④ 50.3
 
-`(풀이)` 구하는 것은 $1000\,\frac{\mathrm E[Z_{\text{연말종신}}]}{\mathrm E[Z_{\text{기시연금}}]}$, 곧 매년 초에 평생 내는 연납 순보험료의 1000배다. 분자와 분모는 모두 상수 $c$ 로 정해지고, $\lfloor T_x \rfloor$ 의 확률을 모두 더하면 1 이다.
+`(풀이)` 구하는 것은 $1000\,\frac{\mathrm E[Z_{\text{연말종신}}]}{\mathrm E[\ddot Y_x]}$, 곧 매년 초에 평생 내는 연납 순보험료의 1000배다. 분자와 분모는 모두 상수 $c$ 로 정해지고, $\lfloor T_x \rfloor$ 의 확률을 모두 더하면 1 이다.
 
 $$
 \begin{aligned}
@@ -405,11 +405,11 @@ $$
 \end{aligned}
 $$
 
-$\mathrm E[Z_{\text{기시연금}}]$ 은 $\mathrm E[Z_{\text{연말종신}}]$ 으로 정해진다.
+기시급 종신연금의 EPV $\mathrm E[\ddot Y_x]$ 는 $\mathrm E[Z_{\text{연말종신}}]$ 으로 정해진다.
 
 $$
 \begin{aligned}
-&\mathrm E[Z_{\text{기시연금}}] = \frac{1 - \mathrm E[Z_{\text{연말종신}}]}{1 - v} \quad \left(\because Z_{\text{기시연금}} = \frac{1 - Z_{\text{연말종신}}}{1 - v}\right) \\
+&\mathrm E[\ddot Y_x] = \frac{1 - \mathrm E[Z_{\text{연말종신}}]}{1 - v} \quad \left(\because \ddot Y_x = \frac{1 - Z_{\text{연말종신}}}{1 - v}\right) \\
 &\quad = \frac{1 - 0.625}{0.03/1.03} \quad \left(\because 1 - v = 1 - \frac{1}{1.03} = \frac{0.03}{1.03}\right) \\
 &\quad = 0.375 \times \frac{1.03}{0.03} = 12.875
 \end{aligned}
@@ -429,7 +429,7 @@ ${}_{k\vert}q_x = c\,(0.95)^k$, $k = 0, 1, \ldots$이고 $i = 0.03$일 때, $100
 | 시험지 | 뜻 | 우리 기호 |
 |----|----------|--------|
 | ${}_{u\vert t}q_x$ | $x$ 세인 사람이 $u$ 년은 살고 그다음 $t$ 년 안에 죽을 확률. $t = 1$ 이면 ${}_{u\vert}q_x$ 이다 | $S_x(u) - S_x(u+t) = \Pr(u < T_x \le u+t)$ |
-| $P_x$ | 사망한 해의 말에 1 을 주는 종신보험의 매년 초 평생납 순보험료 | $\frac{\mathrm E[Z_{\text{연말종신}}]}{\mathrm E[Z_{\text{기시연금}}]}$ |
+| $P_x$ | 사망한 해의 말에 1 을 주는 종신보험의 매년 초 평생납 순보험료 | $\frac{\mathrm E[Z_{\text{연말종신}}]}{\mathrm E[\ddot Y_x]}$ |
 :::
 
 `#`
@@ -438,30 +438,30 @@ ${}_{k\vert}q_x = c\,(0.95)^k$, $k = 0, 1, \ldots$이고 $i = 0.03$일 때, $100
 `# 예제 7 (2024 1차 39번)` 아래의 조건을 이용하여 $x+10$ 세로 센 $\mathrm E[Z_{\text{연말종신}}]$ 을 구하시오.
 
 ::: {style="border: 1px solid #c8c8c8; padding: 10px 14px; margin: 0.6em 0;"}
-(가) $\frac{\mathrm E[Z_{\text{연말양로}}]}{\mathrm E[Z_{\text{기시유기연금}}]} = 0.079$ ($n = 10$) \
-(나) $\frac{\mathrm E[Z_{\text{연말정기}}]}{\mathrm E[Z_{\text{기시유기연금}}]} = 0.008$ ($n = 10$) \
-(다) $\frac{\sum_{t \ge 10} v^t\,S_x(t)}{\mathrm E[Z_{\text{기시유기연금}}]} = 0.825$ ($n = 10$) \
+(가) $\frac{\mathrm E[Z_{\text{연말양로}}]}{\mathrm E[\ddot Y_{x:\overline{10}\vert}]} = 0.079$ ($n = 10$) \
+(나) $\frac{\mathrm E[Z_{\text{연말정기}}]}{\mathrm E[\ddot Y_{x:\overline{10}\vert}]} = 0.008$ ($n = 10$) \
+(다) $\frac{\mathrm E[{}_{10\vert}\ddot Y_x]}{\mathrm E[\ddot Y_{x:\overline{10}\vert}]} = 0.825$ \
 (라) $1 - v = 0.05$
 :::
 
 ① 0.36  ② 0.42  ③ 0.48  ④ 0.51
 
-`(풀이)` 구하는 것은 $x+10$ 세로 센 $\mathrm E[Z_{\text{연말종신}}]$, 곧 $\mathrm E[v^{\lfloor T_{x+10} \rfloor + 1}]$ 이다. $Z_{\text{기시연금}} = \frac{1 - Z_{\text{연말종신}}}{1 - v}$ 이므로 $x+10$ 세로 센 $\mathrm E[Z_{\text{기시연금}}]$ 을 알면 되고, 이것을 $y$ 라 하자. 아래의 EPV 는 $y$ 말고는 모두 $x$ 세 · 10년으로 센 것이다. 10년 거치 연금 $\sum_{t \ge 10} v^t\,S_x(t)$ 는 10년을 산 뒤 $x+10$ 세에 시작하는 연금이다.
+`(풀이)` 구하는 것은 $x+10$ 세로 센 $\mathrm E[Z_{\text{연말종신}}]$, 곧 $\mathrm E[v^{\lfloor T_{x+10} \rfloor + 1}]$ 이다. $\ddot Y_x = \frac{1 - Z_{\text{연말종신}}}{1 - v}$ 이므로 기시급 종신연금의 EPV $\mathrm E[\ddot Y_{x+10}]$ 을 알면 되고, 이것을 $y$ 라 하자. 아래의 EPV 는 $y$ 말고는 모두 $x$ 세 · 10년으로 센 것이다. 10년 거치 기시급 종신생명연금 $\mathrm E[{}_{10\vert}\ddot Y_x] = \sum_{t \ge 10} v^t\,S_x(t)$ 는 10년을 산 뒤 $x+10$ 세에 시작하는 연금이다.
 
 $$
 \begin{aligned}
 &\sum_{t \ge 10} v^t\,S_x(t) = \sum_{s \ge 0} v^{10+s}\,S_x(10+s) \\
 &\quad = v^{10}\,S_x(10) \sum_{s \ge 0} v^s\,S_{x+10}(s) \quad (\because S_x(10+s) = S_x(10)\,S_{x+10}(s)) \\
-&\quad = \mathrm E[Z_{\text{생존}}]\,y \quad \left(\because \mathrm E[Z_{\text{생존}}] = v^n S_x(n),\ \mathrm E[Z_{\text{기시연금}}] = \sum_{k \ge 0} v^k S_x(k)\right)
+&\quad = \mathrm E[Z_{\text{생존}}]\,y \quad \left(\because \mathrm E[Z_{\text{생존}}] = v^n S_x(n),\ \mathrm E[\ddot Y_x] = \sum_{k \ge 0} v^k S_x(k)\right)
 \end{aligned}
 $$
 
-주어진 세 값은 모두 $\mathrm E[Z_{\text{기시유기연금}}]$ 로 나눈 꼴(10년 동안 매년 초에 내는 순보험료)이다. $\mathrm E[Z_{\text{생존}}]$ 을 $\mathrm E[Z_{\text{기시유기연금}}]$ 로 나눈 값은 아래와 같다.
+주어진 세 값은 모두 $\mathrm E[\ddot Y_{x:\overline{10}\vert}]$ 로 나눈 꼴(10년 동안 매년 초에 내는 순보험료)이다. $\mathrm E[Z_{\text{생존}}]$ 을 $\mathrm E[\ddot Y_{x:\overline{10}\vert}]$ 로 나눈 값은 아래와 같다.
 
 $$
 \begin{aligned}
-&\frac{\mathrm E[Z_{\text{생존}}]}{\mathrm E[Z_{\text{기시유기연금}}]} = \frac{\mathrm E[Z_{\text{연말양로}}] - \mathrm E[Z_{\text{연말정기}}]}{\mathrm E[Z_{\text{기시유기연금}}]} \quad (\because Z_{\text{연말양로}} = Z_{\text{연말정기}} + Z_{\text{생존}}) \\
-&\quad = \frac{\mathrm E[Z_{\text{연말양로}}]}{\mathrm E[Z_{\text{기시유기연금}}]} - \frac{\mathrm E[Z_{\text{연말정기}}]}{\mathrm E[Z_{\text{기시유기연금}}]} \\
+&\frac{\mathrm E[Z_{\text{생존}}]}{\mathrm E[\ddot Y_{x:\overline{10}\vert}]} = \frac{\mathrm E[Z_{\text{연말양로}}] - \mathrm E[Z_{\text{연말정기}}]}{\mathrm E[\ddot Y_{x:\overline{10}\vert}]} \quad (\because Z_{\text{연말양로}} = Z_{\text{연말정기}} + Z_{\text{생존}}) \\
+&\quad = \frac{\mathrm E[Z_{\text{연말양로}}]}{\mathrm E[\ddot Y_{x:\overline{10}\vert}]} - \frac{\mathrm E[Z_{\text{연말정기}}]}{\mathrm E[\ddot Y_{x:\overline{10}\vert}]} \\
 &\quad = 0.079 - 0.008 = 0.071
 \end{aligned}
 $$
@@ -471,16 +471,16 @@ $$
 $$
 \begin{aligned}
 &y = \frac{\sum_{t \ge 10} v^t\,S_x(t)}{\mathrm E[Z_{\text{생존}}]} \quad \left(\because \sum_{t \ge 10} v^t\,S_x(t) = \mathrm E[Z_{\text{생존}}]\,y\right) \\
-&\quad = \frac{\sum_{t \ge 10} v^t\,S_x(t) \,/\, \mathrm E[Z_{\text{기시유기연금}}]}{\mathrm E[Z_{\text{생존}}] \,/\, \mathrm E[Z_{\text{기시유기연금}}]} \\
+&\quad = \frac{\sum_{t \ge 10} v^t\,S_x(t) \,/\, \mathrm E[\ddot Y_{x:\overline{10}\vert}]}{\mathrm E[Z_{\text{생존}}] \,/\, \mathrm E[\ddot Y_{x:\overline{10}\vert}]} \\
 &\quad = \frac{0.825}{0.071} = 11.620
 \end{aligned}
 $$
 
-$x+10$ 세에서도 $Z_{\text{기시연금}} = \frac{1 - Z_{\text{연말종신}}}{1 - v}$ 이다.
+$x+10$ 세에서도 $\ddot Y_{x+10} = \frac{1 - Z_{\text{연말종신}}}{1 - v}$ 이다.
 
 $$
 \begin{aligned}
-&\mathrm E[v^{\lfloor T_{x+10} \rfloor + 1}] = 1 - (1 - v)\,y \quad \left(\because Z_{\text{기시연금}} = \frac{1 - Z_{\text{연말종신}}}{1 - v}\right) \\
+&\mathrm E[v^{\lfloor T_{x+10} \rfloor + 1}] = 1 - (1 - v)\,y \quad \left(\because \ddot Y_{x+10} = \frac{1 - Z_{\text{연말종신}}}{1 - v}\right) \\
 &\quad = 1 - 0.05 \times 11.620 \\
 &\quad = 0.419
 \end{aligned}
@@ -508,10 +508,10 @@ $$
 |----|----------|--------|
 | $d$ | 할인율(rate of discount) | $1 - v = iv$ |
 | $A_x$ | 사망한 해의 말에 1 을 주는 종신보험의 EPV | $\mathrm E[Z_{\text{연말종신}}]$, $Z_{\text{연말종신}} = v^{\lfloor T_x \rfloor + 1}$ |
-| ${}_{u\vert}\ddot a_x$ | $u$ 년 거치 연금의 EPV. 매년 초에 준다 | $\sum_{t \ge u} v^t S_x(t)$ |
-| $P_{x:\overline{n}\vert}$ | $n$ 년 양로보험의 매년 초 순보험료 | $\frac{\mathrm E[Z_{\text{연말양로}}]}{\mathrm E[Z_{\text{기시유기연금}}]}$ |
-| $P^{\,1}_{x:\overline{n}\vert}$ | $n$ 년 정기보험의 매년 초 순보험료 | $\frac{\mathrm E[Z_{\text{연말정기}}]}{\mathrm E[Z_{\text{기시유기연금}}]}$ |
-| $P({}_{n\vert}\ddot a_x)$ | $n$ 년 거치 연금을 거치 기간 동안 내는 매년 초 순보험료 | $\frac{\sum_{t \ge n} v^t S_x(t)}{\mathrm E[Z_{\text{기시유기연금}}]}$ |
+| ${}_{u\vert}\ddot a_x$ | $u$ 년 거치 기시급 종신생명연금의 EPV | $u$ 년 거치 기시급 종신생명연금 $\mathrm E[{}_{u\vert}\ddot Y_x] = \sum_{t \ge u} v^t S_x(t)$ |
+| $P_{x:\overline{n}\vert}$ | $n$ 년 생사혼합보험의 매년 초 순보험료 | $\frac{\mathrm E[Z_{\text{연말양로}}]}{\mathrm E[\ddot Y_{x:\overline{n}\vert}]}$ |
+| $P^{\,1}_{x:\overline{n}\vert}$ | $n$ 년 정기보험의 매년 초 순보험료 | $\frac{\mathrm E[Z_{\text{연말정기}}]}{\mathrm E[\ddot Y_{x:\overline{n}\vert}]}$ |
+| $P({}_{n\vert}\ddot a_x)$ | $n$ 년 거치 기시급 종신생명연금을 거치 기간 동안 내는 매년 초 순보험료 | $\frac{\mathrm E[{}_{n\vert}\ddot Y_x]}{\mathrm E[\ddot Y_{x:\overline{n}\vert}]}$ |
 :::
 
 `#`
@@ -523,16 +523,16 @@ $$
 (가) $S_x(1) = 0.975$ \
 (나) $i = 0.06$ \
 (다) $1000\,\mathrm E[Z_{\text{연말정기}}] = 152.85$ ($n = 3$) \
-(라) $1000\,\frac{\mathrm E[Z_{\text{연말정기}}]}{\mathrm E[Z_{\text{기시유기연금}}]} = 56.05$ ($n = 3$)
+(라) $1000\,\frac{\mathrm E[Z_{\text{연말정기}}]}{\mathrm E[\ddot Y_{x:\overline{3}\vert}]} = 56.05$ ($n = 3$)
 :::
 
 ① 0.870  ② 0.880  ③ 0.895  ④ 0.910
 
-`(풀이)` 구하는 것은 $S_{x+2}(1) = 1 - F_{x+2}(1)$ 이다. $F_{x+2}(1)$ 은 $\mathrm E[Z_{\text{연말정기}}]$ 의 식에 들어 있고, 그 식에 함께 들어 있는 $S_x(2)$ 는 $\mathrm E[Z_{\text{기시유기연금}}]$ 으로 정해진다. 아래의 EPV 는 모두 $x$ 세 · 3년으로 센 것이고, $v = \frac{1}{1.06}$ 이다.
+`(풀이)` 구하는 것은 $S_{x+2}(1) = 1 - F_{x+2}(1)$ 이다. $F_{x+2}(1)$ 은 $\mathrm E[Z_{\text{연말정기}}]$ 의 식에 들어 있고, 그 식에 함께 들어 있는 $S_x(2)$ 는 기시급 유기생명연금의 EPV $\mathrm E[\ddot Y_{x:\overline{3}\vert}]$ 으로 정해진다. 아래의 EPV 는 모두 $x$ 세 · 3년으로 센 것이고, $v = \frac{1}{1.06}$ 이다.
 
 $$
 \begin{aligned}
-&\mathrm E[Z_{\text{기시유기연금}}] = \frac{1000\,\mathrm E[Z_{\text{연말정기}}]}{1000\,\mathrm E[Z_{\text{연말정기}}] / \mathrm E[Z_{\text{기시유기연금}}]} \\
+&\mathrm E[\ddot Y_{x:\overline{3}\vert}] = \frac{1000\,\mathrm E[Z_{\text{연말정기}}]}{1000\,\mathrm E[Z_{\text{연말정기}}] / \mathrm E[\ddot Y_{x:\overline{3}\vert}]} \\
 &\quad = \frac{152.85}{56.05} = 2.72703
 \end{aligned}
 $$
@@ -541,7 +541,7 @@ $$
 
 $$
 \begin{aligned}
-&S_x(2) = \frac{\mathrm E[Z_{\text{기시유기연금}}] - 1 - v\,S_x(1)}{v^2} \quad \left(\because \mathrm E[Z_{\text{기시유기연금}}] = \sum_{k=0}^{2} v^k S_x(k) = 1 + v\,S_x(1) + v^2\,S_x(2)\right) \\
+&S_x(2) = \frac{\mathrm E[\ddot Y_{x:\overline{3}\vert}] - 1 - v\,S_x(1)}{v^2} \quad \left(\because \mathrm E[\ddot Y_{x:\overline{3}\vert}] = \sum_{k=0}^{2} v^k S_x(k) = 1 + v\,S_x(1) + v^2\,S_x(2)\right) \\
 &\quad = \left(2.72703 - 1 - \frac{0.975}{1.06}\right) \times 1.06^2 \\
 &\quad = 0.80722 \times 1.1236 = 0.90699
 \end{aligned}
@@ -589,7 +589,7 @@ $$
 |----|----------|--------|
 | $p_x$ · $q_x$ | 기간이 1년이면 왼쪽 아래첨자를 뗀다. $p_x = {}_1p_x$, $q_x = {}_1q_x$ | $S_x(1)$ · $F_x(1)$ |
 | $A^{\,1}_{x:\overline{n}\vert}$ | 사망한 해의 말에 1 을 주는 $n$ 년 정기보험의 EPV. $x$ 위의 1 은 사망이 만기보다 먼저라야 준다는 뜻이다 | $\mathrm E[Z_{\text{연말정기}}]$ |
-| $P^{\,1}_{x:\overline{n}\vert}$ | $n$ 년 정기보험의 매년 초 순보험료 | $\frac{\mathrm E[Z_{\text{연말정기}}]}{\mathrm E[Z_{\text{기시유기연금}}]}$ |
+| $P^{\,1}_{x:\overline{n}\vert}$ | $n$ 년 정기보험의 매년 초 순보험료 | $\frac{\mathrm E[Z_{\text{연말정기}}]}{\mathrm E[\ddot Y_{x:\overline{n}\vert}]}$ |
 :::
 
 `#`
@@ -607,7 +607,7 @@ $$
 
 ① 56.52  ② 57.72  ③ 58.92  ④ 60.12
 
-`(풀이)` 구하는 것은 연납평준순보험료 $P$ 이고, $P$ 는 수지상등(급부의 EPV = 보험료의 EPV)으로 정해진다. 보험료는 매년 초에 $P$ 를 3번까지 내고, 급부는 3년 안에 죽으면 사망한 해의 말에 100, 3년을 살면 그때 $100 + 3P$ 이므로 $\mathrm E[Z_{\text{기시유기연금}}]$ · $\mathrm E[Z_{\text{연말정기}}]$ · $\mathrm E[Z_{\text{생존}}]$ ($x$ 세 · 3년) 이 필요하다. 생존함수는 아래와 같다.
+`(풀이)` 구하는 것은 연납평준순보험료 $P$ 이고, $P$ 는 수지상등(급부의 EPV = 보험료의 EPV)으로 정해진다. 보험료는 매년 초에 $P$ 를 3번까지 내고, 급부는 3년 안에 죽으면 사망한 해의 말에 100, 3년을 살면 그때 $100 + 3P$ 이므로 기시급 유기생명연금의 EPV $\mathrm E[\ddot Y_{x:\overline{3}\vert}]$ · $\mathrm E[Z_{\text{연말정기}}]$ · $\mathrm E[Z_{\text{생존}}]$ ($x$ 세 · 3년) 이 필요하다. 생존함수는 아래와 같다.
 
 $$
 \begin{aligned}
@@ -621,7 +621,7 @@ $$
 
 $$
 \begin{aligned}
-&\mathrm E[Z_{\text{기시유기연금}}] = 1 + v\,S_x(1) + v^2\,S_x(2) \quad \left(\because \mathrm E[Z_{\text{기시유기연금}}] = \sum_{k=0}^{n-1} v^k S_x(k)\right) \\
+&\mathrm E[\ddot Y_{x:\overline{3}\vert}] = 1 + v\,S_x(1) + v^2\,S_x(2) \quad \left(\because \mathrm E[\ddot Y_{x:\overline{n}\vert}] = \sum_{k=0}^{n-1} v^k S_x(k)\right) \\
 &\quad = 1 + 0.9 \times 0.9 + 0.81 \times 0.72 \\
 &\quad = 1 + 0.81 + 0.5832 = 2.3932
 \end{aligned}
@@ -650,7 +650,7 @@ $$
 
 $$
 \begin{aligned}
-&P = \frac{100\,\mathrm E[Z_{\text{연말정기}}] + 100\,\mathrm E[Z_{\text{생존}}]}{\mathrm E[Z_{\text{기시유기연금}}] - 3\,\mathrm E[Z_{\text{생존}}]} \quad \left(\because P\,\mathrm E[Z_{\text{기시유기연금}}] = 100\,\mathrm E[Z_{\text{연말정기}}] + (100 + 3P)\,\mathrm E[Z_{\text{생존}}]\right) \\
+&P = \frac{100\,\mathrm E[Z_{\text{연말정기}}] + 100\,\mathrm E[Z_{\text{생존}}]}{\mathrm E[\ddot Y_{x:\overline{3}\vert}] - 3\,\mathrm E[Z_{\text{생존}}]} \quad \left(\because P\,\mathrm E[\ddot Y_{x:\overline{3}\vert}] = 100\,\mathrm E[Z_{\text{연말정기}}] + (100 + 3P)\,\mathrm E[Z_{\text{생존}}]\right) \\
 &\quad = \frac{39.3264 + 36.7416}{2.3932 - 1.102248} \\
 &\quad = \frac{76.068}{1.290952} = 58.92
 \end{aligned}
