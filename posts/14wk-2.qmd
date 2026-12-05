@@ -7,6 +7,7 @@ draft: false
 
 # 1. 강의영상
 
+{{<video https://youtu.be/playlist?list=PLN5U3afrHClU&si=ZlEtge4MyOpP2pPw>}}
 
 # 2. 분포와 분위수 (이어서)
 
