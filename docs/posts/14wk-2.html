@@ -554,7 +554,7 @@ window.Quarto = {
 </tr>
 <tr class="odd">
 <td><span class="math inline">\(A_{x:\overline{n}\vert}\)</span></td>
-<td>사망한 해의 말 또는 만기 <span class="math inline">\(n\)</span> 에 1 을 주는 양로보험의 EPV</td>
+<td>사망한 해의 말 또는 만기 <span class="math inline">\(n\)</span> 에 1 을 주는 생사혼합보험의 EPV</td>
 <td><span class="math inline">\(\mathrm E[Z_{\text{연말양로}}]\)</span></td>
 </tr>
 </tbody>
@@ -601,7 +601,7 @@ window.Quarto = {
 <p><code>(1)</code> <span class="math inline">\(\mathrm E[v^{\lfloor T_{35} \rfloor + 1}\, I(T_{35} \ge 15)]\)</span> 을 구하시오.</p>
 <p><code>(2)</code> <span class="math inline">\(v^{15} S_{35}(15)\)</span> 을 구하시오.</p>
 <p><code>(3)</code> <span class="math inline">\(\mathrm E[v^{\lfloor T_{50} \rfloor + 1}]\)</span> 을 구하시오.</p>
-<p><code>(4)</code> 35세 · 15년으로 센 <span class="math inline">\(\mathrm E[Z_{\text{기시유기연금}}] = \sum_{k=0}^{14} v^k S_{35}(k)\)</span> 을 구하시오.</p>
+<p><code>(4)</code> 기시급 유기생명연금의 EPV <span class="math inline">\(\mathrm E[\ddot Y_{35:\overline{15}\vert}] = \sum_{k=0}^{14} v^k S_{35}(k)\)</span> 을 구하시오.</p>
 <p><code>(5)</code> UDD(<span class="math inline">\(F_x(t) = t\,F_x(1)\)</span>, <span class="math inline">\(x\)</span> 는 정수, <span class="math inline">\(0 \le t \le 1\)</span>)를 가정할 때 <span class="math inline">\(\mathrm E[v^{T_{50}}]\)</span> 을 구하시오. (단, <span class="math inline">\(\frac{i}{\log(1+i)} = 1.025\)</span> 로 계산한다.)</p>
 <p><code>(풀이)</code></p>
 <p><code>(1)</code> 종신 = 정기 + 거치 이므로</p>
@@ -622,7 +622,7 @@ window.Quarto = {
 </blockquote>
 <p>이다. 따라서 [50세-연말종신] = <code>(1)</code> 의 답 <span class="math inline">\(\div\)</span> <code>(2)</code> 의 답 이다.</p>
 <p>답: <span class="math inline">\(\frac{A}{B}\)</span></p>
-<p><code>(4)</code> <span class="math inline">\(Z_{\text{기시유기연금}} = \frac{1 - Z_{\text{연말양로}}}{1 - v}\)</span> 이므로 평균을 취하면 <span class="math inline">\(\mathrm E[Z_{\text{기시유기연금}}] = \frac{1 - \mathrm E[Z_{\text{연말양로}}]}{1 - v}\)</span> 이다. (가) 에서 <span class="math inline">\(\mathrm E[Z_{\text{연말양로}}] = 0.50\)</span> 이고, <span class="math inline">\(v = \frac{1}{1.05}\)</span> 이다.</p>
+<p><code>(4)</code> <span class="math inline">\(\ddot Y_{35:\overline{15}\vert} = \frac{1 - Z_{\text{연말양로}}}{1 - v}\)</span> 이므로 평균을 취하면 <span class="math inline">\(\mathrm E[\ddot Y_{35:\overline{15}\vert}] = \frac{1 - \mathrm E[Z_{\text{연말양로}}]}{1 - v}\)</span> 이다. (가) 에서 <span class="math inline">\(\mathrm E[Z_{\text{연말양로}}] = 0.50\)</span> 이고, <span class="math inline">\(v = \frac{1}{1.05}\)</span> 이다.</p>
 <p>답: <span class="math inline">\(\frac{1 - 0.50}{1 - \frac{1}{1.05}}\)</span></p>
 <p><code>(5)</code> UDD 하에서 <span class="math inline">\(\mathrm E[v^{T_{50}}] = \frac{i}{\log(1+i)}\,\mathrm E[v^{\lfloor T_{50} \rfloor + 1}]\)</span> 이고, <span class="math inline">\(\mathrm E[v^{\lfloor T_{50} \rfloor + 1}]\)</span> 은 <code>(3)</code> 에서 구한 값이다.</p>
 <p>답: <span class="math inline">\(1.025 \times C\)</span> (<span class="math inline">\(C\)</span> = <code>(3)</code> 에서 구한 <span class="math inline">\(\mathrm E[v^{\lfloor T_{50} \rfloor + 1}]\)</span> 값)</p>
