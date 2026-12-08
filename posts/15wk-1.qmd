@@ -7,6 +7,7 @@ draft: false
 
 # 1. 강의영상
 
+{{<video https://youtu.be/playlist?list=PLWbOdvwH6ym4&si=d6EabcIBe2a9qPNf>}}
 
 # 2. 거치 보험 (이어서)
 
