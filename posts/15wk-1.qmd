@@ -2,7 +2,7 @@
 title: "**15wk-1**: 계리사 기출문제 풀이 (9), 마무리"
 author: 최규빈
 date: "12/08/2026 09:00"
-draft: true
+draft: false
 ---
 
 # 1. 강의영상
@@ -47,7 +47,9 @@ $$
 
 따라서 구하는 값은 $0.05778 \approx 0.0578$ 이다.
 
-`(풀이2)` 거치는 생존과 종신의 곱이므로
+`(풀이2)` 
+
+거치는 생존과 종신의 곱이므로
 
 >[40세-30년-거치] = [40세-30년-생존] $\times$ [70세-종신]
 
@@ -64,29 +66,35 @@ $$
 
 **Step2:** [70세-종신]
 
-[70세-종신] $= \mathrm E[v^{T_{70}}]$ 을 구해보자. 편의상 70세가 30명 있다고 하자. 한계연령이 100이면 이 30명은 해마다 1명씩 고르게 죽고 죽는 순간 1원씩 받을 것이다. 첫해에 죽는 사람을 고려하자. 
+[70세-종신] $= \mathrm E[v^{T_{70}}]$ 을 구해보자. 편의상 70세가 30명 있다고 하자. 한계연령이 100이면 이 30명은 해마다 1명씩 고르게 죽는다. 계산을 쉽게 하려고 모두 사망한 해의 말에 1원씩 받는다고 치면(연말종신) 보험회사 쪽에서 본 지급액들의 현재가치는
 
-![](attachments/261203-보험유진-14wk2-첫해vt넓이.png){width=75% fig-align="center"}
-
-첫해에 죽는 1명은 0~1년 사이에 아무 때나 고르게 죽고, 죽는 즉시 1원을 받는다. 만약에 지금 당장 죽으면 1원이고 $t$시점에 죽으면 $1 \times v^t$원이므로 이를 평균내면 $\frac{1 - v}{\delta}$와 같다(밑넓이 $\int_0^1 v^t\,dt = \int_0^1 e^{-\delta t}\,dt = \frac{1 - v}{\delta}$).
-
-보험회사 쪽에서 이러한 지급액들의 현재가치를 계산하면
-
-- 1년: $\frac{1 - v}{\delta}$ (0 ~ 1년 사이에 고르게 죽는 1명에게 주는 1원이라, 1년 동안 끊김 없이 1원이 나가는 것과 같다)
-- 2년: $v\,\frac{1 - v}{\delta}$ (같은 일이 1년 늦게 일어나므로 1년째의 $v$ 배)
+- 1년째에 죽는 1명: $v$
+- 2년째에 죽는 1명: $v^2$
 - ...
-- 30년: $v^{29}\,\frac{1 - v}{\delta}$
+- 30년째에 죽는 1명: $v^{30}$
 
-따라서 평균을 내면
+이므로
 
-- 합: $\frac{1 - v}{\delta}\,(1 + v + \cdots + v^{29}) = \frac{1 - v}{\delta} \times \frac{1 - v^{30}}{1 - v} = \frac{1 - v^{30}}{\delta} = \frac{1 - 0.2231}{0.05} = 15.538$
-- 평균: $\frac{15.538}{30} = 0.51793$
+- 합: $v + v^2 + \cdots + v^{30} = \frac{1 - v^{30}}{i}$ $\left(\because \frac{v}{1 - v} = \frac{1}{i}\right)$
+- 평균: [70세-연말종신] $= \frac{1 - v^{30}}{30\,i}$
 
-이다. 
+이다. 실제로는 죽는 순간 받으므로 끝에 한 번 보정한다. 드므와브르면 해마다 고르게 죽으므로 UDD 가 성립하고, UDD 하에서 $\mathrm E[Z_{\text{종신}}] = \frac{i}{\log(1+i)}\,\mathrm E[Z_{\text{연말종신}}]$ 이다.
+
+$$
+\begin{aligned}
+&\text{[70세-종신]} = \frac{i}{\log(1+i)} \times \frac{1 - v^{30}}{30\,i} \\
+&\quad = \frac{1 - v^{30}}{30 \times 0.05} \quad (\because \log(1+i) = \delta = 0.05) \\
+&\quad = \frac{1 - 0.2231}{1.5} = 0.51793
+\end{aligned}
+$$
+
+이다.
 
 따라서 Step1,2를 종합하면 [40세-30년-거치] $= 0.11155 \times 0.51793 = 0.05778$ 이다.
 
-`(풀이3)` 40세가 60명 있다고 하자. 한계연령이 100이면 이 60명은 앞으로 60년 동안 해마다 1명씩 고르게 죽고, 30년 거치이므로 31년째부터 60년째까지 죽는 30명만 1원씩 받는다. 계산을 쉽게 하려고 모두 사망한 해의 말에 받는다고 치면(연말거치) 현재가치의 합은
+`(풀이3)` 
+
+40세가 60명 있다고 하자. 한계연령이 100이면 이 60명은 앞으로 60년 동안 해마다 1명씩 고르게 죽고, 30년 거치이므로 31년째부터 60년째까지 죽는 30명만 1원씩 받는다. 계산을 쉽게 하려고 모두 사망한 해의 말에 받는다고 치면(연말거치) 현재가치의 합은
 
 $$
 v^{31} + v^{32} + \cdots + v^{60} = v^{30}\,(v + v^2 + \cdots + v^{30}) = v^{30} \times \frac{1 - v^{30}}{i} \quad \left(\because \frac{v}{1 - v} = \frac{1}{i}\right)
@@ -124,51 +132,44 @@ $$
 
 # 3. 보험 전체 정리
 
-@@@
-`-` 보험은 크게 생명보험과 손해보험으로 나눈다 (혹은 생명 · 손해 · 제3보험).
+
+`-` 보험은 크게 생명보험과 손해보험으로 나눔 (혹은 생명 · 손해 · 제3보험).
 
 - 북미의 계리사 단체는 생명 · 건강 · 연금을 주로 보는 SOA(Society of Actuaries)와 손해보험을 보는 CAS(Casualty Actuarial Society)로 나뉘어 있음.
 - 우리나라 보험업법은 생명보험 · 손해보험 · 제3보험으로 구분함. 생명보험은 사람의 사망 · 생존에 따라 정한 보험금을 주고, 손해보험은 화재 · 해상 · 운송 · 책임처럼 물건이나 재산의 손실을 난 만큼만 메우며, 제3보험(상해 · 질병 · 간병)은 둘의 성격을 함께 가짐 (보험연구원, 2016).
 
-> 사실 이러한 분류는 보험을 계리 쪽에서 보는 기준임. 계리는 보험금의 합, 파산확률, 보험료 같은 숫자를 셈하는 학문임. 이와 별개로 보험을 사고에 대비하는 사회제도로 보고 보험의 원리, 보험상품의 구조, 사회보험제도(국민연금, 건강보험, 산재보험, 고용보험), 보험법 등을 다루는 학문도 있음. 이를 보험학 혹은 보험론이라 부름.
+> 사실 생명 · 손해 · 제3보험은 보험업법이 정한 구분이라 계리만의 기준이 아님. 계리 쪽에서 갈린 것은 SOA 와 CAS 정도임. 계리는 보험금의 합, 파산확률, 보험료 같은 숫자를 셈하는 학문임. 이와 별개로 보험을 사고에 대비하는 사회제도로 보고 보험의 원리, 보험상품의 구조, 사회보험제도(국민연금, 건강보험, 산재보험, 고용보험), 보험 관련 법(상법 · 보험업법) 등을 다루는 학문도 있음. 이를 보험학 혹은 보험론이라 부름. 보험론도 생명보험과 손해보험으로 나눠 가르치고, 생명보험의 수리적 이해나 손해보험의 보험료 산정처럼 숫자를 셈하는 부분도 있음 (경희대학교, 2025).
 
+`-` 이 수업은 생명보험과 손해보험에서 생명보험의 일부만을 다루었음. 생명보험에는 아래와 같은 주제들이 있음 (Dickson et al, 2020).
 
+1. 포트폴리오(리스크와 리스크관리): 보험회사는 계약 하나가 아니라 많은 계약의 묶음을 고려함. 여기에서는 단일 계약의 손해가 아니라 여러 계약의 손해를 함께 고려하여 위험을 분산시키는 방법을 다룸. 또한 이자율이나 사망률 전체가 바뀌는 위험처럼 쉽게 분산시킬 수 없는 위험에 대한 해결책을 연구하기도 함.
+2. 다른 변수: 나이만이 아니라 성별 · 흡연 · 직업 · 위험한 취미 · 본인과 가족의 병력 같은 변수로도 사망률을 다르게 봄. 보험회사는 가입 심사(underwriting)에서 이런 정보를 보고 보험료를 정하는데, 가장 기본이 되는 변수는 나이 · 성별 · 흡연임. 예를 들어 흡연자의 사력을 모든 나이에서 비흡연자의 2배로 두기도 함.
+3. 투자와 묶인 상품: 이자율이 고정되었다고 전제하는 것은 매우 초보적인 가정임. 실제로는 이자율의 변동에 따라 움직이는 상품을 고려해야 하며, 최근에는 주가의 변동에 따라 움직이는 상품도 고려함. 이런 상품에는 주가가 떨어져도 만기나 사망 때 최소 금액을 주는 최저보증이 붙곤 하는데, 이 보증은 옵션과 같아서 옵션 가격결정 방법으로 값을 매겨야 함.
+4. 자료에서 모형 세우기: 생존모형을 자료로 추정하고, 사망률이 해마다 어떻게 바뀔지 예측해야 함. 보험 자료는 가입한 뒤부터 관찰되고 해지 등으로 중간에 끊기는 경우가 많아서 이를 감안해 추정함. 사망률 예측의 대표적인 출발점은 Lee–Carter 모형임 (18 · 19장; Lee and Carter, 1992).
 
-`-` 이 수업은 생명보험과 손해보험에서 생명보험의 일부만을 다루었다. 생명보험에는 아래와 같은 주제들이 있다.  (Dickson et al, 2020).
-// 쭉 써줘 처음부터.. 관련주제들을
-1. 
+`-` 손해보험 역시 흥미로운 분야임. 이는 "언제 죽나" 대신 "사고가 몇 번 나나(빈도)"와 "한 번에 얼마나 큰가(심도)"를 모형으로 세우고, 둘을 합친 총손해를 연구함 (Klugman, Panjer and Willmot, 2019). 손해보험에서는 빈도와 심도를 일반화선형모형(GLM, Nelder and Wedderburn, 1972)으로 따로 모형화해 보험료를 정하는 방법이 자리 잡았음 (Ohlsson and Johansson, 2010; Henckaerts et al, 2021).
 
-- 포트폴리오(리스크와 리스크관리): 보험회사는 계약 하나가 아니라 많은 계약의 묶음을 본다. 우리도 06wk-2 ~ 08wk-2 에서 $N$ 명을 받은 회사의 보험금 합의 분포(중심극한정리), 파산할 확률을 5% 로 맞추는 보험료(safety loading), 평균은 같고 분산이 다른 적금과 보험을 봤다. 계약이 많아지면 각자가 언제 죽을지에서 오는 위험은 기댓값에 비해 작아지지만(분산 가능한 위험), 이자율이나 사망률 전체가 바뀌는 위험은 모든 계약에 함께 걸려 줄지 않는다(분산 불가능한 위험). 포트폴리오 전체가 손실을 볼 확률이 작도록 보험료를 정하는 방법도 있다 (6장 · 12장).
-- 다른 변수와 상태: 건강 → 장해 → 사망처럼 여러 상태를 오가는 다중상태모형(multiple state model), 사망 말고 해지 · 장해로도 계약이 끝나는 다중탈퇴모형(multiple decrement model), 부부처럼 두 사람의 수명을 함께 보는 연생보험, 가입 심사 직후 사망률이 낮은 선택 효과, 투자 기간에 따라 다른 이자율(수익률곡선) (3장 · 8 ~ 12장).
-- 투자와 묶인 상품: 유니버설보험 · 주가연계보험과 그 안의 최저보증(옵션) (14 ~ 17장).
-- 자료에서 모형 세우기: 생존모형을 자료로 추정하고, 사망률이 해마다 어떻게 바뀔지 예측한다. 대표적인 출발점이 Lee–Carter 모형이다 (18 · 19장; Lee and Carter, 1992).
+`-` 딥러닝 및 머신러닝과의 연결: 결국 현상이 정해진 상황에서(이자율, 생존곡선, 사고의 빈도 및 심도) 보험료를 정하는 방법은 정립되어 있고, 현대에는 현상을 얼마나 잘 예측하느냐가 중요해짐. 그전에는 변수의 효과를 미리 정한 단순한 꼴로 넣는 모형을 주로 썼으나, 이제는 딥러닝의 발달로 변수 사이의 복잡한 관계까지 자료에서 배워 예측하는 방법이 매우 다양해짐.
 
-@@@
-`-` 생명 말고 다른 보장성 보험(손해보험 · 건강보험)은 "언제 죽나" 대신 "사고가 몇 번 나나(빈도)"와 "한 번에 얼마나 큰가(심도)"를 모형으로 세우고, 둘을 합친 총손해를 본다 (Klugman, Panjer and Willmot, 2019). 손해보험 요율은 일반화선형모형(GLM, Nelder and Wedderburn, 1972)으로 빈도와 심도를 따로 모형화해 정하는 방법이 자리 잡았고 (Ohlsson and Johansson, 2010; Henckaerts et al, 2021), 계약자의 과거 손해 경험을 보험료에 반영하는 신뢰도 이론도 기본 도구다 (Bühlmann, 1967).
-
-`-` 통계 · 머신러닝과의 연결: 예측 모형을 보험수리 문제에 쓰는 방법이 정리되었고 (Frees, Derrig and Meyers, 2014), GLM 에 트리 기반 방법과 신경망이 더해지고 있다.
-
-- 자동차보험 요율표를 의사결정나무 · 랜덤 포레스트 · 부스팅으로 만든다 (Henckaerts et al, 2021).
-- Lee–Carter 모형을 신경망으로 넓혀 여러 나라의 사망률을 함께 예측한다 (Richman and Wüthrich, 2021).
-- 운행기록(텔레매틱스) 자료를 기존 자료와 합쳐 보험금 청구를 예측한다 (Peiris et al, 2024). 국내에서도 자동차보험 자료에 기계학습 모형을 쓰면서 보험료 산정에 맞는 손실함수를 설계한다 (양다혜 · 김지민 · 송종우, 2025).
-- 정리 연구와 교재: 손해보험 요율 · 책임준비금에 기계학습을 쓴 연구 약 100편 정리 (Blier-Wong et al, 2021), 보험수리에서의 딥러닝 개관 (Richman, 2021), GLM 부터 신경망까지를 보험수리의 틀로 묶은 교재 (Wüthrich and Merz, 2023).
+- 보험료: 프랑스 자동차보험 자료로 GLM · 회귀나무 · 부스팅 · 신경망의 사고 빈도 예측을 비교한 사례 연구가 널리 쓰임 (Noll, Salzmann and Wüthrich, 2018). 자동차보험의 보험료표를 트리 기반 방법으로 만들기도 하고 (Henckaerts et al, 2021), 운행기록(텔레매틱스) 자료를 넣으면 예측력이 좋아져 성별 없이도 보험료를 정할 수 있음을 보이기도 함 (Verbelen, Antonio and Claeskens, 2018).
+- 사망률: Lee–Carter 모형에서 해마다 바뀌는 사망률 수준을 순환신경망(LSTM)으로 예측하거나 (Nigri et al, 2019), Lee–Carter 모형을 신경망으로 넓혀 여러 나라의 사망률을 함께 예측함 (Richman and Wüthrich, 2021).
 
 `-` 참고문헌
 
-- Dickson, D. C. M., Hardy, M. R., Waters, H. R. (2020). *Actuarial Mathematics for Life Contingent Risks* (3rd ed.). Cambridge University Press.
-- 보험연구원 (2016). 조사보고서 2016-5, Ⅳ장 보험상품과 세제.
-- 경희대학교 (2025). 보험론 강의계획서 (주교재 김창기, *보험학원론*, 문우사).
 - Blier-Wong, C., Cossette, H., Lamontagne, L., Marceau, E. (2021). Machine learning in P&C insurance: A review for pricing and reserving. *Risks*, 9(1), 4.
-- Bühlmann, H. (1967). Experience rating and credibility. *ASTIN Bulletin*, 4(3), 199–207.
+- Dickson, D. C. M., Hardy, M. R., Waters, H. R. (2020). *Actuarial Mathematics for Life Contingent Risks* (3rd ed.). Cambridge University Press.
 - Frees, E. W., Derrig, R. A., Meyers, G. (Eds.) (2014). *Predictive Modeling Applications in Actuarial Science, Vol. 1*. Cambridge University Press.
 - Henckaerts, R., Côté, M.-P., Antonio, K., Verbelen, R. (2021). Boosting insights in insurance tariff plans with tree-based machine learning methods. *North American Actuarial Journal*, 25(2), 255–285.
 - Klugman, S. A., Panjer, H. H., Willmot, G. E. (2019). *Loss Models: From Data to Decisions* (5th ed.). Wiley.
 - Lee, R. D., Carter, L. R. (1992). Modeling and forecasting U.S. mortality. *Journal of the American Statistical Association*, 87(419), 659–671.
 - Nelder, J. A., Wedderburn, R. W. M. (1972). Generalized linear models. *Journal of the Royal Statistical Society, Series A*, 135(3), 370–384.
+- Nigri, A., Levantesi, S., Marino, M., Scognamiglio, S., Perla, F. (2019). A deep learning integrated Lee–Carter model. *Risks*, 7(1), 33.
+- Noll, A., Salzmann, R., Wüthrich, M. V. (2018). Case study: French motor third-party liability claims. SSRN 3164764.
 - Ohlsson, E., Johansson, B. (2010). *Non-Life Insurance Pricing with Generalized Linear Models*. Springer.
-- Peiris, H., Jeong, H., Kim, J.-K., Lee, H. (2024). Integration of traditional and telematics data for efficient insurance claims prediction. *ASTIN Bulletin*, 54(2), 263–279.
 - Richman, R. (2021). AI in actuarial science – a review of recent advances (Part 1, 2). *Annals of Actuarial Science*, 15(2), 207–229; 230–258.
 - Richman, R., Wüthrich, M. V. (2021). A neural network extension of the Lee–Carter model to multiple populations. *Annals of Actuarial Science*, 15(2), 346–366.
+- Verbelen, R., Antonio, K., Claeskens, G. (2018). Unravelling the predictive power of telematics data in car insurance pricing. *Journal of the Royal Statistical Society: Series C (Applied Statistics)*, 67(5), 1275–1304.
 - Wüthrich, M. V., Merz, M. (2023). *Statistical Foundations of Actuarial Learning and its Applications*. Springer.
-- 양다혜 · 김지민 · 송종우 (2025). 현실적인 손실함수를 이용한 자동차보험 예측 모형. *리스크관리연구*, 36(1), 33–62.
+- 경희대학교 (2025). 보험론 강의계획서 (주교재 김창기, *보험학원론*, 문우사).
+- 보험연구원 (2016). 조사보고서 2016-5, Ⅳ장 보험상품과 세제.
 
