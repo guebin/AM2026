@@ -156,9 +156,7 @@ $$
 
 `-` 참고문헌
 
-- Blier-Wong, C., Cossette, H., Lamontagne, L., Marceau, E. (2021). Machine learning in P&C insurance: A review for pricing and reserving. *Risks*, 9(1), 4.
 - Dickson, D. C. M., Hardy, M. R., Waters, H. R. (2020). *Actuarial Mathematics for Life Contingent Risks* (3rd ed.). Cambridge University Press.
-- Frees, E. W., Derrig, R. A., Meyers, G. (Eds.) (2014). *Predictive Modeling Applications in Actuarial Science, Vol. 1*. Cambridge University Press.
 - Henckaerts, R., Côté, M.-P., Antonio, K., Verbelen, R. (2021). Boosting insights in insurance tariff plans with tree-based machine learning methods. *North American Actuarial Journal*, 25(2), 255–285.
 - Klugman, S. A., Panjer, H. H., Willmot, G. E. (2019). *Loss Models: From Data to Decisions* (5th ed.). Wiley.
 - Lee, R. D., Carter, L. R. (1992). Modeling and forecasting U.S. mortality. *Journal of the American Statistical Association*, 87(419), 659–671.
@@ -166,10 +164,8 @@ $$
 - Nigri, A., Levantesi, S., Marino, M., Scognamiglio, S., Perla, F. (2019). A deep learning integrated Lee–Carter model. *Risks*, 7(1), 33.
 - Noll, A., Salzmann, R., Wüthrich, M. V. (2018). Case study: French motor third-party liability claims. SSRN 3164764.
 - Ohlsson, E., Johansson, B. (2010). *Non-Life Insurance Pricing with Generalized Linear Models*. Springer.
-- Richman, R. (2021). AI in actuarial science – a review of recent advances (Part 1, 2). *Annals of Actuarial Science*, 15(2), 207–229; 230–258.
 - Richman, R., Wüthrich, M. V. (2021). A neural network extension of the Lee–Carter model to multiple populations. *Annals of Actuarial Science*, 15(2), 346–366.
 - Verbelen, R., Antonio, K., Claeskens, G. (2018). Unravelling the predictive power of telematics data in car insurance pricing. *Journal of the Royal Statistical Society: Series C (Applied Statistics)*, 67(5), 1275–1304.
-- Wüthrich, M. V., Merz, M. (2023). *Statistical Foundations of Actuarial Learning and its Applications*. Springer.
 - 경희대학교 (2025). 보험론 강의계획서 (주교재 김창기, *보험학원론*, 문우사).
 - 보험연구원 (2016). 조사보고서 2016-5, Ⅳ장 보험상품과 세제.
 
