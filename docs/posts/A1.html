@@ -9,7 +9,7 @@
 <meta name="author" content="최규빈">
 <meta name="dcterms.date" content="2026-12-09">
 
-<title>A1: 기말고사 예상문제 – AM2026</title>
+<title>A1: 기말고사 대비문제 – AM2026</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -142,15 +142,21 @@ window.Quarto = {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#보험-전체-정리" id="toc-보험-전체-정리" class="nav-link active" data-scroll-target="#보험-전체-정리">보험 전체 정리</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><strong>A1:</strong> 기말고사 예상문제</h1>
+<h1 class="title"><strong>A1:</strong> 기말고사 대비문제</h1>
 </div>
 
 
@@ -574,8 +580,67 @@ v^{31} + v^{32} + \cdots + v^{60} = v^{30}\,(v + v^2 + \cdots + v^{30}) = v^{30}
 <p>이다.</p>
 <p>답: ④ (0.0578)</p>
 <p><code>#</code></p>
+<section id="보험-전체-정리" class="level1">
+<h1>보험 전체 정리</h1>
+<p><code>-</code> 보험의 종류가 달라져도 <span class="math inline">\(T_x\)</span> 는 같고 <span class="math inline">\(Z\)</span> 만 바뀐다.</p>
+<p><code>-</code> 종신, 정기, 생존, 양로, 거치를 정리하면 아래와 같다.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 1%">
+<col style="width: 19%">
+<col style="width: 28%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">보험</th>
+<th style="text-align: left;">사망 즉시 지급</th>
+<th style="text-align: left;">연말에 지급</th>
+<th style="text-align: left;">UDD 하에서 성립하는 특수관계</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">종신</td>
+<td style="text-align: left;"><span class="math inline">\(Z_{\text{종신}} = v^{T_x}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(Z_{\text{연말종신}} = v^{\lfloor T_x \rfloor + 1}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm E[Z_{\text{종신}}] = \frac{i}{\log(1+i)}\,\mathrm E[Z_{\text{연말종신}}]\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">정기</td>
+<td style="text-align: left;"><span class="math inline">\(Z_{\text{정기}} = v^{T_x}\, I(T_x &lt; n)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(Z_{\text{연말정기}} = v^{\lfloor T_x \rfloor + 1}\, I(T_x &lt; n)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm E[Z_{\text{정기}}] = \frac{i}{\log(1+i)}\,\mathrm E[Z_{\text{연말정기}}]\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">생존</td>
+<td style="text-align: left;"><span class="math inline">\(Z_{\text{생존}} = v^{n}\, I(T_x \ge n)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(Z_{\text{생존}} = v^{n}\, I(T_x \ge n)\)</span></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">양로</td>
+<td style="text-align: left;"><span class="math inline">\(Z_{\text{양로}} = v^{\min(T_x,\ n)}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(Z_{\text{연말양로}} = v^{\min(\lfloor T_x \rfloor + 1,\ n)}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm E[Z_{\text{양로}}] = \frac{i}{\log(1+i)}\,\mathrm E[Z_{\text{연말정기}}] + \mathrm E[Z_{\text{생존}}]\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">거치</td>
+<td style="text-align: left;"><span class="math inline">\(Z_{\text{거치}} = v^{T_x}\, I(T_x \ge u)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(Z_{\text{연말거치}} = v^{\lfloor T_x \rfloor + 1}\, I(T_x \ge u)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm E[Z_{\text{거치}}] = \frac{i}{\log(1+i)}\,\mathrm E[Z_{\text{연말거치}}]\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><code>-</code> 보험끼리의 관계는 아래와 같다.</p>
+<ul>
+<li>정기 + 생존 = 양로</li>
+<li>정기 + 거치 = 종신</li>
+<li>거치 = 생존 <span class="math inline">\(\times\)</span> 종신: <span class="math inline">\(\mathrm E[v^{T_x}\, I(T_x \ge u)] = v^u S_x(u)\,\mathrm E[v^{T_{x+u}}]\)</span></li>
+</ul>
 
 
+</section>
 
 </main> <!-- /main -->
 <style>
