@@ -1,5 +1,5 @@
 ---
-title: "**Appendix**: 계리사 기출문제 미풀이 문제"
+title: "**A2**: 계리사 기출문제 미풀이 문제 (참고용, 기말범위X)"
 author: 최규빈
 date: "12/10/2026 09:00"
 draft: false
